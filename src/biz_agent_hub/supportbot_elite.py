@@ -1,6 +1,6 @@
 import base64
 from dataclasses import dataclass
-from typing import Optional, BinaryIO, Any
+from typing import Optional, Any
 
 import requests
 
