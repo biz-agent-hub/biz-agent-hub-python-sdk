@@ -6,17 +6,17 @@ import requests
 
 
 @dataclass
-class SupportbotEliteQuery:
+class UITestingAgentQuery:
     message: str
     session_id: Optional[str] = None
 
 
-class SupportbotElite:
+class UITestingAgent:
     def __init__(self, user_id: str, api_key: str) -> None:
         self.user_id = user_id
         self.api_key = api_key
 
-    def query(self, params: SupportbotEliteQuery) -> Any:
+    def query(self, params: UITestingAgentQuery) -> Any:
         """
         Synchronous version of the TypeScript `query` method.
         Returns the `requests.Response` object.
@@ -35,7 +35,7 @@ class SupportbotElite:
         }
 
         response = requests.post(
-            "https://api.bizagenthub.ai/supportbot-elite",
+            "https://api.bizagenthub.ai/ui-testing-agent",
             headers=headers,
             data=data
         )

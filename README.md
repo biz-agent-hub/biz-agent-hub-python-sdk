@@ -1,11 +1,11 @@
 # Biz Agent Hub – Python SDK
 
-The **Biz Agent Hub Python SDK** provides a simple way to integrate Biz Agent Hub agents (such as Supportbot Elite) into your Python or browser applications.
+The **Biz Agent Hub Python SDK** provides a simple way to integrate Biz Agent Hub agents (such as Support Agent) into your Python or browser applications.
 
 With this SDK, you can:
 
 - Initialize a `BizAgentHub` client with your credentials
-- Interact with **Supportbot Elite** via a simple `query()` API
+- Interact with **Support Agent** via a simple `query()` API
 - Send messages and optional files (for example, images) to the bot
 - Use the SDK from **Python**
 
@@ -21,13 +21,13 @@ pip install biz-agent-hub
 ### ES Modules / TypeScript
 ```python
 from biz_agent_hub.biz_agent_hub import BizAgentHub
-from biz_agent_hub.supportbot_elite import SupportbotEliteQuery
+from biz_agent_hub.support_agent import SupportAgentQuery
 
 client = BizAgentHub("<your_user_id>", "<your_api_key>")
 
-supportbot_elite_query = SupportbotEliteQuery(message="what is the color of the flower in the image?")
-response = client.supportbot_elite.query(
-    supportbot_elite_query
+support_agent_query = SupportAgentQuery(message="what is the color of the flower in the image?")
+response = client.support_agent.query(
+    support_agent_query
 )
 
 print(response.status_code)
@@ -49,47 +49,43 @@ Creates an instance of the Biz Agent Hub client.
 
 ### Properties
 
-* `supportbot_elite: SupportbotElite`
+* `support_agent: SupportAgent`
 
-    Interface for interacting with the Supportbot Elite agent.
-  * `supportbot_elite.query: SupportbotEliteQuery(message: str, file: Optional[File] = None, session_id: Optional[str] = None) -> Any`
+    Interface for interacting with the Support agent.
+  * `support_agent.query: SupportAgentQuery(message: str, file: Optional[File] = None, session_id: Optional[str] = None) -> Any`
 
-    Interface for interacting with the Supportbot Elite agent.
+    Interface for interacting with the Support agent.
 
 ---
-`SupportbotElite`
+`SupportAgent`
 
-`query(self, params: SupportbotEliteQuery) -> Any`
+`query(self, params: SupportAgentQuery) -> Any`
 
-Send a message (and optional file) to Supportbot Elite.
+Send a message to Support Agent.
 
 ```python
 @dataclass
-class SupportbotEliteQuery:
+class SupportAgentQuery:
     message: str
-    file: Optional[BinaryIO] = None  # e.g. an open file object
     session_id: Optional[str] = None
 ```
 ---
 ## Error Handling
 The `query()` method throws an error when the underlying HTTP request fails or the server responds with an error status.
 ```python
-from biz_agent_hub.supportbot_elite import SupportbotEliteQuery
+from biz_agent_hub.support_agent import SupportAgentQuery
 
 # 1. Prepare the query object
-supportbot_elite_query = SupportbotEliteQuery(
+support_agent_query = SupportAgentQuery(
     message='Help me with my issue.',
-    # Note: In Python, you typically omit optional fields if they are 
-    # None/undefined, or explicitly set them to None.
-    file=None,
-    sessionId=None,
+    sessionId=None
 )
 
 # 2. Execute the API call within a try-except block
 try:
     # Synchronous call (standard Python practice unless async is explicitly used)
-    response = client.supportbot_elite.query(
-        supportbot_elite_query
+    response = client.support_agent.query(
+        support_agent_query
     )
     
     # Print the response (equivalent to console.log)
@@ -98,7 +94,7 @@ try:
 except Exception as err:
     # Catch any error during the API call (equivalent to catch(err))
     # Print the error (equivalent to console.error)
-    print('Supportbot Elite query failed:', err)
+    print('Support Agent query failed:', err)
 ```
 
 ---

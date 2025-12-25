@@ -6,17 +6,17 @@ import requests
 
 
 @dataclass
-class BrowserTestingAgentQuery:
+class SupportAgentQuery:
     message: str
     session_id: Optional[str] = None
 
 
-class BrowserTestingAgent:
+class SupportAgent:
     def __init__(self, user_id: str, api_key: str) -> None:
         self.user_id = user_id
         self.api_key = api_key
 
-    def query(self, params: BrowserTestingAgentQuery) -> Any:
+    def query(self, params: SupportAgentQuery) -> Any:
         """
         Synchronous version of the TypeScript `query` method.
         Returns the `requests.Response` object.
@@ -35,7 +35,7 @@ class BrowserTestingAgent:
         }
 
         response = requests.post(
-            "https://api.bizagenthub.ai/browser-testing-agent",
+            "https://api.bizagenthub.ai/support-agent",
             headers=headers,
             data=data
         )
